@@ -23,8 +23,6 @@ SiCepatREG/
 ├── BST.h / BST.cpp         ADT Binary Search Tree
 ├── Distribusi.h / .cpp     fitur khusus Topik 5 dan sinkronisasi MLL-BST
 └── SiCepatREG.cbp          proyek Code::Blocks
-dokumen/
-└── DOKUMENTASI.docx        dokumentasi kode
 ```
 
 ## Cara Menjalankan
@@ -34,8 +32,8 @@ Buka `SiCepatREG/SiCepatREG.cbp` di Code::Blocks, lalu pilih **Build and run**.
 Lewat terminal (perlu `g++`):
 
 ```bash
-git clone https://github.com/dpndri/tubes-std.git
-cd tubes-std/SiCepatREG
+git clone https://github.com/dpndri/distribusi-paket-kurir.git
+cd distribusi-paket-kurir/SiCepatREG
 g++ -std=c++11 *.cpp -o sicepat
 ./sicepat
 ```
