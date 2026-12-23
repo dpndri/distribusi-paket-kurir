@@ -19,9 +19,9 @@ Tugas Besar Struktur Data Topik 5: aplikasi CLI untuk mengelola kurir dan paket 
 SiCepatREG/
 ├── main.cpp                program utama
 ├── Menu.h / Menu.cpp       menu interaktif dan validasi input
-├── MLL.h / MLL.cpp         ADT Multi Linked List
+├── MLL.h / MLL.cpp         ADT dasar Multi Linked List
 ├── BST.h / BST.cpp         ADT Binary Search Tree
-├── Distribusi.h / .cpp     fitur khusus Topik 5 dan sinkronisasi MLL-BST
+├── Distribusi.h / .cpp     fungsi kurir-paket, fitur khusus Topik 5, sinkronisasi MLL-BST
 └── SiCepatREG.cbp          proyek Code::Blocks
 ```
 

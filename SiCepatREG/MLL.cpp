@@ -297,7 +297,11 @@ void delP(listinduk &L, infotypeinduk X) {
     address P = findElm(L, X);
     if (P != nullptr) {
         address hapus = nullptr;
-        delAllAnak(P->lanak);
+        address_anak C = nullptr;
+        while (!ListEmptyAnak(P->lanak)) {
+            delFirstAnak(P->lanak, C);
+            dealokasiAnak(C);
+        }
         if (P == L.first) {
             delFirst(L, hapus);
         } else if (P == L.last) {
@@ -448,220 +452,18 @@ int nbListAnak(listanak Lanak) {
     return jumlah;
 }
 
-float hitungTotalBeratKurir(listanak Lanak) {
-    /* I.S. Lanak terdefinisi
-       F.S. mengembalikan total berat (kg) dari seluruh paket pada Lanak */
-    float total = 0.0;
-    address_anak C = Lanak.first;
-    while (C != nullptr) {
-        total = total + C->info.berat;
-        C = C->next;
-    }
-    return total;
-}
-
 // Proses terhadap keseluruhan list
-void delAllAnak(listanak &Lanak) {
-    /* I.S. Lanak terdefinisi
-       F.S. seluruh elemen anak dihapus dan didealokasi hingga Lanak kosong */
-    address_anak P = nullptr;
-    while (!ListEmptyAnak(Lanak)) {
-        delFirstAnak(Lanak, P);
-        dealokasiAnak(P);
-    }
-}
-
 void delAll(listinduk &L) {
     /* I.S. L terdefinisi
        F.S. seluruh elemen induk dan seluruh elemen anaknya dihapus dan didealokasi */
     address P = nullptr;
+    address_anak C = nullptr;
     while (!ListEmpty(L)) {
         delFirst(L, P);
-        delAllAnak(P->lanak);
+        while (!ListEmptyAnak(P->lanak)) {
+            delFirstAnak(P->lanak, C);
+            dealokasiAnak(C);
+        }
         dealokasi(P);
     }
-}
-
-// Fungsionalitas Umum MLL (Topik 5: Distribusi Paket Kurir)
-bool tambahKurir(listinduk &L, infotypeinduk X) {
-    /* I.S. L dan X terdefinisi
-       F.S. kurir baru ditambahkan dengan insertFirst jika ID unik, mengembalikan status berhasil */
-    bool berhasil = false;
-    if (findElm(L, X) == nullptr) {
-        address P = alokasi(X);
-        insertFirst(L, P);
-        berhasil = true;
-    }
-    return berhasil;
-}
-
-bool tambahPaketKeKurir(listinduk &L, string idKurir, infotypeanak X) {
-    /* I.S. L, idKurir, dan X terdefinisi
-       F.S. paket baru ditambahkan ke kurir dengan insertLastAnak jika kurir ada dan resi unik */
-    bool berhasil = false;
-    infotypeinduk cariKurir;
-    cariKurir.id = idKurir;
-    address P = findElm(L, cariKurir);
-    if (P != nullptr && findPaketGlobal(L, X.noResi) == nullptr) {
-        address_anak C = alokasiAnak(X);
-        insertLastAnak(P->lanak, C);
-        berhasil = true;
-    }
-    return berhasil;
-}
-
-bool hapusKurir(listinduk &L, string idKurir) {
-    /* I.S. L dan idKurir terdefinisi
-       F.S. kurir beserta seluruh paketnya dihapus jika ditemukan, mengembalikan status berhasil */
-    bool berhasil = false;
-    infotypeinduk cariKurir;
-    cariKurir.id = idKurir;
-    if (findElm(L, cariKurir) != nullptr) {
-        delP(L, cariKurir);
-        berhasil = true;
-    }
-    return berhasil;
-}
-
-bool hapusPaketGlobal(listinduk &L, string noResi) {
-    /* I.S. L dan noResi terdefinisi
-       F.S. paket dengan noResi dihapus dari kurir pembawanya jika ditemukan */
-    bool berhasil = false;
-    address P = findKurirDariPaket(L, noResi);
-    if (P != nullptr) {
-        infotypeanak cariPaket;
-        cariPaket.noResi = noResi;
-        delPAnak(P->lanak, cariPaket);
-        berhasil = true;
-    }
-    return berhasil;
-}
-
-bool hapusRelasi(listinduk &L, string idKurir, string noResi) {
-    /* I.S. L, idKurir, dan noResi terdefinisi
-       F.S. relasi antara kurir idKurir dan paket noResi dihapus jika keduanya berelasi */
-    bool berhasil = false;
-    infotypeinduk cariKurir;
-    cariKurir.id = idKurir;
-    address P = findElm(L, cariKurir);
-    if (P != nullptr) {
-        infotypeanak cariPaket;
-        cariPaket.noResi = noResi;
-        if (findElm(P->lanak, cariPaket) != nullptr) {
-            delPAnak(P->lanak, cariPaket);
-            berhasil = true;
-        }
-    }
-    return berhasil;
-}
-
-address_anak findPaketGlobal(listinduk L, string noResi) {
-    /* I.S. L dan noResi terdefinisi
-       F.S. mengembalikan address_anak paket di seluruh MLL atau nullptr jika tidak ada */
-    address P = L.first;
-    address_anak hasil = nullptr;
-    infotypeanak cariPaket;
-    cariPaket.noResi = noResi;
-    while (P != nullptr && hasil == nullptr) {
-        hasil = findElm(P->lanak, cariPaket);
-        if (hasil == nullptr) {
-            P = P->next;
-        }
-    }
-    return hasil;
-}
-
-address findKurirDariPaket(listinduk L, string noResi) {
-    /* I.S. L dan noResi terdefinisi
-       F.S. mengembalikan address kurir pembawa paket noResi atau nullptr jika tidak ada */
-    address P = L.first;
-    address hasil = nullptr;
-    infotypeanak cariPaket;
-    cariPaket.noResi = noResi;
-    while (P != nullptr && hasil == nullptr) {
-        if (findElm(P->lanak, cariPaket) != nullptr) {
-            hasil = P;
-        } else {
-            P = P->next;
-        }
-    }
-    return hasil;
-}
-
-bool cekRelasi(listinduk L, string idKurir, string noResi) {
-    /* I.S. L, idKurir, dan noResi terdefinisi
-       F.S. mengembalikan true jika kurir idKurir membawa paket noResi, false jika tidak */
-    bool berelasi = false;
-    infotypeinduk cariKurir;
-    cariKurir.id = idKurir;
-    address P = findElm(L, cariKurir);
-    if (P != nullptr) {
-        infotypeanak cariPaket;
-        cariPaket.noResi = noResi;
-        if (findElm(P->lanak, cariPaket) != nullptr) {
-            berelasi = true;
-        }
-    }
-    return berelasi;
-}
-
-void printAllChildWithParent(listinduk L) {
-    /* I.S. L mungkin kosong
-       F.S. menampilkan seluruh paket beserta kurir yang membawanya */
-    if (ListEmpty(L)) {
-        cout << "Daftar kurir dan paket masih kosong." << endl;
-    } else {
-        address P = L.first;
-        int nomor = 1;
-        bool adaPaket = false;
-        while (P != nullptr) {
-            address_anak C = P->lanak.first;
-            while (C != nullptr) {
-                adaPaket = true;
-                cout << nomor << ". [Paket] Resi: " << C->info.noResi
-                     << " | Penerima: " << C->info.penerima
-                     << " | Alamat: " << C->info.alamat
-                     << " | Berat: " << C->info.berat << " kg"
-                     << " | Status: " << C->info.status << endl;
-                cout << "   Dibawa oleh -> [Kurir] ID: " << P->info.id
-                     << " | Nama: " << P->info.nama
-                     << " | Wilayah: " << P->info.wilayah << endl;
-                C = C->next;
-                nomor++;
-            }
-            P = P->next;
-        }
-        if (!adaPaket) {
-            cout << "Belum ada paket yang terdaftar pada kurir manapun." << endl;
-        }
-    }
-}
-
-int hitungChildDariParent(listinduk L, string idKurir) {
-    /* I.S. L dan idKurir terdefinisi
-       F.S. mengembalikan jumlah paket milik kurir idKurir, atau -1 jika kurir tidak ada */
-    int jumlah = -1;
-    infotypeinduk cariKurir;
-    cariKurir.id = idKurir;
-    address P = findElm(L, cariKurir);
-    if (P != nullptr) {
-        jumlah = nbListAnak(P->lanak);
-    }
-    return jumlah;
-}
-
-int hitungParentDariChild(listinduk L, string noResi) {
-    /* I.S. L dan noResi terdefinisi
-       F.S. mengembalikan jumlah kurir yang membawa paket noResi (0 atau 1 pada MLL-00) */
-    int jumlah = 0;
-    address P = L.first;
-    infotypeanak cariPaket;
-    cariPaket.noResi = noResi;
-    while (P != nullptr) {
-        if (findElm(P->lanak, cariPaket) != nullptr) {
-            jumlah++;
-        }
-        P = P->next;
-    }
-    return jumlah;
 }

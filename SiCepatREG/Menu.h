@@ -24,6 +24,10 @@ bool teksKosong(string s);
 /* I.S. s terdefinisi
    F.S. mengembalikan true jika s kosong atau hanya berisi spasi/tab, false jika tidak */
 
+void bacaTeks(string &s);
+/* I.S. s sembarang, input pengguna tersedia di cin
+   F.S. s berisi satu baris input tanpa spasi/tab di awal dan akhir */
+
 // Subprogram Menu Interaktif
 void menuMLL(listinduk &L, adrBST &root);
 /* I.S. L dan root terdefinisi

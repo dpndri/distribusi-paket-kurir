@@ -8,9 +8,76 @@
 
 using namespace std;
 
-/* Modul Fungsionalitas Khusus Topik 5 (Distribusi Paket Kurir).
-   Berisi aturan bisnis Topik 5 serta sinkronisasi MLL-BST, dibangun di atas
+/* Modul Distribusi Paket Kurir (Topik 5).
+   Berisi fungsionalitas umum MLL untuk kurir dan paket, aturan bisnis Topik 5 serta sinkronisasi MLL-BST, dibangun di atas
    primitif ADT MLL dan ADT BST tanpa mengubah keduanya. */
+
+// Fungsionalitas Umum MLL untuk Kurir dan Paket
+bool tambahKurir(listinduk &L, infotypeinduk X);
+/* I.S. L dan X terdefinisi
+   F.S. jika id kurir belum ada di L, elemen kurir dialokasikan dan ditambahkan
+        ke L menggunakan insertFirst lalu mengembalikan true;
+        jika id sudah ada, L tetap dan mengembalikan false */
+
+bool tambahPaketKeKurir(listinduk &L, string idKurir, infotypeanak X);
+/* I.S. L, idKurir, dan X terdefinisi
+   F.S. jika kurir ditemukan dan noResi belum terdaftar pada kurir manapun di L,
+        elemen paket dialokasikan dan ditambahkan ke lanak kurir menggunakan insertLastAnak
+        lalu mengembalikan true; jika gagal, mengembalikan false */
+
+bool hapusKurir(listinduk &L, string idKurir);
+/* I.S. L dan idKurir terdefinisi
+   F.S. jika kurir dengan idKurir ditemukan, kurir beserta seluruh paket (relasi)
+        miliknya dihapus dan didealokasi lalu mengembalikan true;
+        jika tidak ditemukan, mengembalikan false */
+
+bool hapusPaketGlobal(listinduk &L, string noResi);
+/* I.S. L dan noResi terdefinisi
+   F.S. jika paket dengan noResi ditemukan pada salah satu kurir di L,
+        paket beserta relasinya dihapus dan didealokasi lalu mengembalikan true;
+        jika tidak ditemukan, mengembalikan false */
+
+bool hapusRelasi(listinduk &L, string idKurir, string noResi);
+/* I.S. L, idKurir, dan noResi terdefinisi
+   F.S. jika kurir idKurir membawa paket noResi, relasi (paket pada kurir tsb)
+        dihapus dan didealokasi lalu mengembalikan true; jika tidak, mengembalikan false */
+
+address_anak findPaketGlobal(listinduk L, string noResi);
+/* I.S. L dan noResi terdefinisi
+   F.S. mengembalikan address_anak paket dengan nomor resi noResi di seluruh MLL,
+        atau nullptr jika tidak ditemukan */
+
+address findKurirDariPaket(listinduk L, string noResi);
+/* I.S. L dan noResi terdefinisi
+   F.S. mengembalikan address kurir (parent) yang membawa paket noResi,
+        atau nullptr jika tidak ditemukan */
+
+bool cekRelasi(listinduk L, string idKurir, string noResi);
+/* I.S. L, idKurir, dan noResi terdefinisi
+   F.S. mengembalikan true jika kurir idKurir membawa paket noResi, false jika tidak */
+
+void printAllChildWithParent(listinduk L);
+/* I.S. L mungkin kosong
+   F.S. menampilkan seluruh paket (child) beserta data kurir (parent) yang membawanya */
+
+int hitungChildDariParent(listinduk L, string idKurir);
+/* I.S. L dan idKurir terdefinisi
+   F.S. mengembalikan jumlah paket dari kurir idKurir,
+        atau -1 jika kurir tidak ditemukan */
+
+int hitungParentDariChild(listinduk L, string noResi);
+/* I.S. L dan noResi terdefinisi
+   F.S. mengembalikan jumlah kurir (parent) yang membawa paket noResi
+        (pada MLL-00 bernilai 1 jika ditemukan, 0 jika tidak ditemukan) */
+
+float hitungTotalBeratKurir(listanak Lanak);
+/* I.S. Lanak terdefinisi
+   F.S. mengembalikan jumlah total berat (kg) dari seluruh paket pada Lanak */
+
+// Subprogram Bantu
+string hurufKecil(string teks);
+/* I.S. teks terdefinisi
+   F.S. mengembalikan salinan teks dengan seluruh huruf besar diubah menjadi huruf kecil */
 
 // Fungsionalitas Khusus Topik 5 pada MLL
 bool ubahStatusPaketMLL(listinduk &L, string noResi, string statusBaru, bool &terhapusDariKurir);

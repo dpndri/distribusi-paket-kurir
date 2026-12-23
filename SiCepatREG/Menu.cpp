@@ -61,6 +61,19 @@ bool teksKosong(string s) {
     return (s.find_first_not_of(" \t\r") == string::npos);
 }
 
+void bacaTeks(string &s) {
+    /* I.S. s sembarang, input pengguna tersedia di cin
+       F.S. s berisi satu baris input tanpa spasi/tab di awal dan akhir */
+    getline(cin, s);
+    size_t awal = s.find_first_not_of(" \t\r");
+    if (awal == string::npos) {
+        s = "";
+    } else {
+        size_t akhir = s.find_last_not_of(" \t\r");
+        s = s.substr(awal, akhir - awal + 1);
+    }
+}
+
 // Subprogram Menu Interaktif
 void menuMLL(listinduk &L, adrBST &root) {
     /* I.S. L dan root terdefinisi
@@ -91,21 +104,22 @@ void menuMLL(listinduk &L, adrBST &root) {
             infotypeinduk kurirBaru;
             cout << "\n--- Tambah Kurir ---" << endl;
             cout << "ID Kurir : ";
-            getline(cin, kurirBaru.id);
+            bacaTeks(kurirBaru.id);
             cout << "Nama     : ";
-            getline(cin, kurirBaru.nama);
+            bacaTeks(kurirBaru.nama);
             cout << "Wilayah  : ";
-            getline(cin, kurirBaru.wilayah);
+            bacaTeks(kurirBaru.wilayah);
 
             if (teksKosong(kurirBaru.id) || teksKosong(kurirBaru.nama) || teksKosong(kurirBaru.wilayah)) {
                 cout << "Gagal: ID, nama, dan wilayah kurir tidak boleh kosong." << endl;
+            } else if (findElm(L, kurirBaru) != nullptr) {
+                cout << "Gagal: ID Kurir sudah terdaftar." << endl;
             } else if (kurirDipakaiPaketAktifBST(root, kurirBaru.id)) {
                 cout << "Gagal: ID Kurir '" << kurirBaru.id << "' masih tercatat pada paket aktif di BST "
                      << "(dimasukkan lewat Menu BST). Gunakan ID lain." << endl;
-            } else if (tambahKurir(L, kurirBaru)) {
-                cout << "Kurir berhasil ditambahkan (Insert First)." << endl;
             } else {
-                cout << "Gagal: ID Kurir sudah terdaftar." << endl;
+                tambahKurir(L, kurirBaru);
+                cout << "Kurir berhasil ditambahkan (Insert First)." << endl;
             }
         } else if (pilihan == 2) {
             string idKurir;
@@ -114,13 +128,13 @@ void menuMLL(listinduk &L, adrBST &root) {
 
             cout << "\n--- Tambah Paket ke Kurir ---" << endl;
             cout << "ID Kurir Tujuan : ";
-            getline(cin, idKurir);
+            bacaTeks(idKurir);
             cout << "Nomor Resi      : ";
-            getline(cin, paketBaru.noResi);
+            bacaTeks(paketBaru.noResi);
             cout << "Nama Penerima   : ";
-            getline(cin, paketBaru.penerima);
+            bacaTeks(paketBaru.penerima);
             cout << "Alamat Tujuan   : ";
-            getline(cin, paketBaru.alamat);
+            bacaTeks(paketBaru.alamat);
             cout << "Berat (kg)      : ";
             bacaBerat(paketBaru.berat);
             cout << "Status Awal (1. diproses, 2. dikirim): ";
@@ -160,7 +174,7 @@ void menuMLL(listinduk &L, adrBST &root) {
             string idKurir;
             cout << "\n--- Hapus Kurir beserta Relasinya ---" << endl;
             cout << "ID Kurir yang dihapus: ";
-            getline(cin, idKurir);
+            bacaTeks(idKurir);
 
             infotypeinduk cariKurir;
             cariKurir.id = idKurir;
@@ -176,7 +190,7 @@ void menuMLL(listinduk &L, adrBST &root) {
             string noResi;
             cout << "\n--- Hapus Paket beserta Relasinya ---" << endl;
             cout << "Nomor Resi yang dihapus: ";
-            getline(cin, noResi);
+            bacaTeks(noResi);
 
             if (hapusPaketGlobal(L, noResi)) {
                 deleteNode(root, noResi);
@@ -188,9 +202,9 @@ void menuMLL(listinduk &L, adrBST &root) {
             string idKurir, noResi;
             cout << "\n--- Hapus Relasi Tertentu (Kurir - Paket) ---" << endl;
             cout << "ID Kurir   : ";
-            getline(cin, idKurir);
+            bacaTeks(idKurir);
             cout << "Nomor Resi : ";
-            getline(cin, noResi);
+            bacaTeks(noResi);
 
             if (hapusRelasi(L, idKurir, noResi)) {
                 deleteNode(root, noResi);
@@ -204,7 +218,7 @@ void menuMLL(listinduk &L, adrBST &root) {
             string idKurir;
             cout << "\n--- Cari Kurir (Parent) ---" << endl;
             cout << "ID Kurir yang dicari: ";
-            getline(cin, idKurir);
+            bacaTeks(idKurir);
 
             infotypeinduk cariKurir;
             cariKurir.id = idKurir;
@@ -222,7 +236,7 @@ void menuMLL(listinduk &L, adrBST &root) {
             string noResi;
             cout << "\n--- Cari Paket (Child) ---" << endl;
             cout << "Nomor Resi yang dicari: ";
-            getline(cin, noResi);
+            bacaTeks(noResi);
 
             address_anak C = findPaketGlobal(L, noResi);
             if (C != nullptr) {
@@ -244,9 +258,9 @@ void menuMLL(listinduk &L, adrBST &root) {
             string idKurir, noResi;
             cout << "\n--- Cek Relasi Kurir dan Paket ---" << endl;
             cout << "ID Kurir   : ";
-            getline(cin, idKurir);
+            bacaTeks(idKurir);
             cout << "Nomor Resi : ";
-            getline(cin, noResi);
+            bacaTeks(noResi);
 
             if (cekRelasi(L, idKurir, noResi)) {
                 cout << "Hasil: Kurir '" << idKurir << "' BERELASI (membawa) paket '"
@@ -265,7 +279,7 @@ void menuMLL(listinduk &L, adrBST &root) {
             string idKurir;
             cout << "\n--- Hitung Jumlah Paket dari Kurir Tertentu ---" << endl;
             cout << "ID Kurir: ";
-            getline(cin, idKurir);
+            bacaTeks(idKurir);
 
             int jumlah = hitungChildDariParent(L, idKurir);
             if (jumlah == -1) {
@@ -278,7 +292,7 @@ void menuMLL(listinduk &L, adrBST &root) {
             string noResi;
             cout << "\n--- Hitung Jumlah Kurir dari Paket Tertentu ---" << endl;
             cout << "Nomor Resi: ";
-            getline(cin, noResi);
+            bacaTeks(noResi);
 
             if (findNode(root, noResi) == nullptr) {
                 cout << "Paket dengan nomor resi '" << noResi << "' tidak ditemukan." << endl;
@@ -321,17 +335,17 @@ void menuBST(listinduk L, adrBST &root) {
 
             cout << "\n--- Insert Node BST ---" << endl;
             cout << "Nomor Resi    : ";
-            getline(cin, dataBaru.noResi);
+            bacaTeks(dataBaru.noResi);
             cout << "Nama Penerima : ";
-            getline(cin, dataBaru.penerima);
+            bacaTeks(dataBaru.penerima);
             cout << "Alamat Tujuan : ";
-            getline(cin, dataBaru.alamat);
+            bacaTeks(dataBaru.alamat);
             cout << "Berat (kg)    : ";
             bacaBerat(dataBaru.berat);
             cout << "Status (1. diproses, 2. dikirim, 3. diterima): ";
             bacaBilangan(pilStatus);
             cout << "ID Kurir      : ";
-            getline(cin, dataBaru.idKurir);
+            bacaTeks(dataBaru.idKurir);
 
             if (pilStatus == 1) {
                 dataBaru.status = "diproses";
@@ -366,7 +380,7 @@ void menuBST(listinduk L, adrBST &root) {
             string noResi;
             cout << "\n--- Cari Node BST ---" << endl;
             cout << "Nomor Resi yang dicari: ";
-            getline(cin, noResi);
+            bacaTeks(noResi);
 
             adrBST hasil = findNode(root, noResi);
             if (hasil != nullptr) {
@@ -384,7 +398,7 @@ void menuBST(listinduk L, adrBST &root) {
             string noResi;
             cout << "\n--- Hapus Node BST ---" << endl;
             cout << "Nomor Resi yang dihapus: ";
-            getline(cin, noResi);
+            bacaTeks(noResi);
 
             adrBST target = findNode(root, noResi);
             address kurirPembawa = findKurirDariPaket(L, noResi);
@@ -460,7 +474,7 @@ void menuKhusus(listinduk &L, adrBST &root) {
             string noResi;
             cout << "\n--- Lacak Paket via BST ---" << endl;
             cout << "Masukkan Nomor Resi: ";
-            getline(cin, noResi);
+            bacaTeks(noResi);
             lacakPaketViaBST(L, root, noResi);
         } else if (pilihan == 2) {
             string noResi, statusBaru;
@@ -469,7 +483,7 @@ void menuKhusus(listinduk &L, adrBST &root) {
 
             cout << "\n--- Ubah Status Paket ---" << endl;
             cout << "Masukkan Nomor Resi: ";
-            getline(cin, noResi);
+            bacaTeks(noResi);
             cout << "Pilih Status Baru:" << endl;
             cout << "1. diproses" << endl;
             cout << "2. dikirim" << endl;
@@ -506,9 +520,9 @@ void menuKhusus(listinduk &L, adrBST &root) {
             string idAsal, idTujuan;
             cout << "\n--- Alihkan Seluruh Paket Kurir ---" << endl;
             cout << "ID Kurir Berhalangan (Asal) : ";
-            getline(cin, idAsal);
+            bacaTeks(idAsal);
             cout << "ID Kurir Pengganti (Tujuan) : ";
-            getline(cin, idTujuan);
+            bacaTeks(idTujuan);
 
             int jumlahDialihkan = alihkanSemuaPaket(L, idAsal, idTujuan);
             if (jumlahDialihkan == -1) {
