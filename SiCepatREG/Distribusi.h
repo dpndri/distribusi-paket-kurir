@@ -70,7 +70,7 @@ int hitungParentDariChild(listinduk L, string noResi);
    F.S. mengembalikan jumlah kurir (parent) yang membawa paket noResi
         (pada MLL-00 bernilai 1 jika ditemukan, 0 jika tidak ditemukan) */
 
-float hitungTotalBeratKurir(listanak Lanak);
+double hitungTotalBeratKurir(listanak Lanak);
 /* I.S. Lanak terdefinisi
    F.S. mengembalikan jumlah total berat (kg) dari seluruh paket pada Lanak */
 
@@ -102,7 +102,8 @@ address cariKurirBeratTerbesar(listinduk L);
 
 void tampilKurirBeratTerbesar(listinduk L);
 /* I.S. L mungkin kosong
-   F.S. menampilkan kurir dengan total berat paket terbesar beserta detail total beratnya */
+   F.S. menampilkan semua kurir dengan total berat paket terbesar beserta total berat
+        masing-masing; kurir tanpa paket tidak ditampilkan */
 
 // Operasi Sinkronisasi Pelacakan Paket pada BST
 void updateStatusBST(adrBST root, string noResi, string statusBaru);

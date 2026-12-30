@@ -112,8 +112,9 @@ address findBefore(listinduk L, address P);
    F.S. mengembalikan address elemen sebelum P pada list induk L,
         atau nullptr jika P berada di awal list atau tidak ditemukan */
 
-address_anak findBeforeAnak(listanak Lanak, address_anak P);
-/* I.S. Lanak dan P terdefinisi
+address_anak findBeforeAnak(listanak Lanak, infotypeinduk X, address_anak P);
+/* I.S. Lanak, X, dan P terdefinisi (X mengikuti prototipe Modul 10, tidak dipakai
+        dalam pencarian karena X bertipe info induk)
    F.S. mengembalikan address_anak elemen sebelum P pada list anak Lanak,
         atau nullptr jika P berada di awal list atau tidak ditemukan */
 

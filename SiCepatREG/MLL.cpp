@@ -117,8 +117,8 @@ address findBefore(listinduk L, address P) {
     return Prec;
 }
 
-address_anak findBeforeAnak(listanak Lanak, address_anak P) {
-    /* I.S. Lanak dan P terdefinisi
+address_anak findBeforeAnak(listanak Lanak, infotypeinduk X, address_anak P) {
+    /* I.S. Lanak, X, dan P terdefinisi (X mengikuti prototipe Modul 10)
        F.S. mengembalikan address_anak sebelum P pada list anak Lanak, atau nullptr */
     address_anak Prec = nullptr;
     if (!ListEmptyAnak(Lanak) && P != nullptr && P != Lanak.first) {

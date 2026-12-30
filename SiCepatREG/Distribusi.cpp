@@ -184,10 +184,10 @@ int hitungParentDariChild(listinduk L, string noResi) {
     return jumlah;
 }
 
-float hitungTotalBeratKurir(listanak Lanak) {
+double hitungTotalBeratKurir(listanak Lanak) {
     /* I.S. Lanak terdefinisi
        F.S. mengembalikan total berat (kg) dari seluruh paket pada Lanak */
-    float total = 0.0;
+    double total = 0.0;
     address_anak C = Lanak.first;
     while (C != nullptr) {
         total = total + C->info.berat;
@@ -270,10 +270,10 @@ address cariKurirBeratTerbesar(listinduk L) {
     if (!ListEmpty(L)) {
         address P = L.first;
         maksKurir = P;
-        float maksBerat = hitungTotalBeratKurir(P->lanak);
+        double maksBerat = hitungTotalBeratKurir(P->lanak);
         P = P->next;
         while (P != nullptr) {
-            float beratSekarang = hitungTotalBeratKurir(P->lanak);
+            double beratSekarang = hitungTotalBeratKurir(P->lanak);
             if (beratSekarang > maksBerat) {
                 maksBerat = beratSekarang;
                 maksKurir = P;
@@ -291,21 +291,22 @@ void tampilKurirBeratTerbesar(listinduk L) {
         cout << "Daftar kurir masih kosong." << endl;
     } else {
         address maksKurir = cariKurirBeratTerbesar(L);
-        float maksBerat = hitungTotalBeratKurir(maksKurir->lanak);
+        double maksBerat = hitungTotalBeratKurir(maksKurir->lanak);
         if (maksBerat <= 0.0) {
             cout << "Belum ada paket yang dibawa oleh kurir manapun (total berat = 0 kg)." << endl;
         } else {
             cout << "Kurir dengan total berat paket terbesar (" << maksBerat << " kg):" << endl;
             address P = L.first;
             while (P != nullptr) {
-                /* penjumlahan float tidak selalu tepat, sehingga dua total
+                /* berat bertipe float tidak selalu tepat, sehingga dua total
                    dianggap sama jika selisihnya kurang dari 0.001 kg */
-                if (maksBerat - hitungTotalBeratKurir(P->lanak) < 0.001) {
+                double totalKurir = hitungTotalBeratKurir(P->lanak);
+                if (totalKurir > 0.0 && maksBerat - totalKurir < 0.001) {
                     cout << "- ID: " << P->info.id
                          << " | Nama: " << P->info.nama
                          << " | Wilayah: " << P->info.wilayah
                          << " | Jumlah Paket: " << nbListAnak(P->lanak)
-                         << " | Total Berat: " << maksBerat << " kg" << endl;
+                         << " | Total Berat: " << totalKurir << " kg" << endl;
                 }
                 P = P->next;
             }
